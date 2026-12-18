@@ -1,0 +1,22 @@
+event: NEW_PROCESS
+op: and
+rules:
+  - case sensitive: false
+    op: ends with
+    path: event/FILE_PATH
+    value: \reg.exe
+  - case sensitive: false
+    op: ends with
+    path: event/PARENT/FILE_PATH
+    value: \cmd.exe
+  - case sensitive: false
+    op: contains
+    path: event/COMMAND_LINE
+    value: REG
+  - case sensitive: false
+    op: contains
+    path: event/COMMAND_LINE
+    value: RunOnceEx
+
+- action: report
+  name: reg_terminal_server_modification
