@@ -3,7 +3,7 @@
 
 **Environment:** Windows 10 lab VM (desktop-sji92mk) monitored by LimaCharlie EDR, tested with Atomic Red Team extension 
 
-This document details how simulated cyber attacks appear in Lima Charlie’s EDR service, and which D&R Rules were utilized to detect these attacks. The rules were written in YAML with all generating alerts, and the final rule completely isolates the network to prevent further compromise. These D&R rules will be shown at the end.
+This document details how simulated cyber attacks appear in Lima Charlie’s EDR service, and which D&R Rules were utilized to detect these attacks. The rules were written in YAML with all generating alerts relating to common TTPs used by attackers, and the final rule completely isolates the network to prevent further compromise. These D&R rules will be shown at the end.
 
 **Testing:** 
 **Test 1:** A manual credential dump command (T1003) was executed in Powershell to simulate malicious activity. The YAML detection rule that was utilized to report this activity responds to use of lsass.exe, it is able to catch many different forms of credential dumping. Common Windows processes are excluded to reduce the chance of false positives and alert fatigue. As shown below, Lima Charlie generated a Detection report as specified in the D&R rule.
