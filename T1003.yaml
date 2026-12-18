@@ -1,0 +1,44 @@
+event: SENSITIVE_PROCESS_ACCESS
+op: and
+rules:
+  - case sensitive: false
+    op: ends with
+    path: event/EVENTS/?/event/TARGET/FILE_PATH
+    value: \lsass.exe
+  - not: true
+    op: is lower than
+    path: event/EVENTS/?/event/ACCESS_MASK
+    value: 0
+  - case sensitive: false
+    not: true
+    op: is
+    path: event/EVENTS/?/event/SOURCE/FILE_PATH
+    value: C:\Windows\System32\csrss.exe
+  - case sensitive: false
+    not: true
+    op: is
+    path: event/EVENTS/?/event/SOURCE/FILE_PATH
+    value: C:\Windows\System32\wininit.exe
+  - case sensitive: false
+    not: true
+    op: is
+    path: event/EVENTS/?/event/SOURCE/FILE_PATH
+    value: C:\Windows\System32\services.exe
+  - case sensitive: false
+    not: true
+    op: is
+    path: event/EVENTS/?/event/SOURCE/FILE_PATH
+    value: C:\Windows\System32\svchost.exe
+  - case sensitive: false
+    not: true
+    op: is
+    path: event/EVENTS/?/event/SOURCE/FILE_PATH
+    value: C:\Windows\System32\WmiPrvSE.exe
+  - case sensitive: false
+    not: true
+    op: starts with
+    path: event/EVENTS/?/event/SOURCE/FILE_PATH
+    value: C:\ProgramData\Microsoft\Windows Defender\Platform\
+
+- action: report
+  name: behavioral-lsass-credential-access
