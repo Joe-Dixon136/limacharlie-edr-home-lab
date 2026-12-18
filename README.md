@@ -3,10 +3,10 @@
 
 **Environment:** Windows 10 lab VM (desktop-sji92mk) monitored by LimaCharlie EDR, tested with Atomic Red Team extension 
 
-This document details how simulated cyber attacks appear in Lima Charlie’s EDR service, and which D&R Rules were utilized to detect these attacks. The rules were written in YAML with all generating alerts relating to common TTPs used by attackers, and the final rule completely isolates the network to prevent further compromise. These D&R rules will be shown at the end.
+This document details how simulated cyber attacks appear in Lima Charlie’s EDR service, and which D&R Rules were utilized to detect these attacks. The rules were written in YAML with all generating alerts relating to common TTPs used by attackers, with the final rule completely isolates the network to prevent further compromise. These D&R rules are provided as YAML files.
 
 **Testing:** 
-**Test 1:** A manual credential dump command (T1003) was executed in Powershell to simulate malicious activity. The YAML detection rule that was utilized to report this activity responds to use of lsass.exe, it is able to catch many different forms of credential dumping. Common Windows processes are excluded to reduce the chance of false positives and alert fatigue. As shown below, Lima Charlie generated a Detection report as specified in the D&R rule.
+**Test 1:** A manual credential dump command (T1003) was executed in PowerShell to simulate malicious activity. The YAML detection rule that was utilized to report this activity responds to use of lsass.exe, it is able to catch many different forms of credential dumping. Common Windows processes are excluded to reduce the chance of false positives and alert fatigue. As shown below, Lima Charlie generated a Detection report as specified in the T1003 D&R rule.
 
 ![1st Screenshot](1.jpg)
 
@@ -18,7 +18,7 @@ Through further investigation, it was found that schtasks was used to create tas
 
 ![3rd Screenshot](3.jpg)
 
-**Test 3:** The next test is T1547.001 Registry Run Keys / Startup Folder. After running Atomic Red Team, reg.exe was spawned by cmd.exe to modify registry keys. This simulated an extremely common form of Persistence utilized by malicious actors. This rule successfully reported the threat:
+**Test 3:** The next test is T1547.001 Registry Run Keys / Startup Folder. After running Atomic Red Team, reg.exe was spawned by cmd.exe to modify registry keys. This simulated an extremely common form of Persistence utilized by malicious actors. The D&R rule successfully reported the threat. This rule is focused on the detection of registry modification and should be modified if that is part of baseline operations.
 
 ![4th Screenshot](4.jpg)
 
