@@ -1,0 +1,46 @@
+event: NEW_PROCESS
+op: and
+rules:
+  - case sensitive: false
+    op: contains
+    path: event/COMMAND_LINE
+    value: schtasks
+  - case sensitive: false
+    op: contains
+    path: event/COMMAND_LINE
+    value: /create
+  - op: or
+    rules:
+      - case sensitive: false
+        op: contains
+        path: event/COMMAND_LINE
+        value: /sc onlogon
+      - case sensitive: false
+        op: contains
+        path: event/COMMAND_LINE
+        value: /sc onstart
+      - case sensitive: false
+        op: contains
+        path: event/COMMAND_LINE
+        value: /ru system
+  - op: or
+    rules:
+      - case sensitive: false
+        op: contains
+        path: event/COMMAND_LINE
+        value: cmd.exe
+      - case sensitive: false
+        op: contains
+        path: event/COMMAND_LINE
+        value: powershell
+      - case sensitive: false
+        op: contains
+        path: event/COMMAND_LINE
+        value: \Temp\
+      - case sensitive: false
+        op: contains
+        path: event/COMMAND_LINE
+        value: \AppData\
+
+- action: report
+  name: schtasks_potential_persistence_T1547.001
